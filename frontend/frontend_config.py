@@ -1,294 +1,459 @@
 """
 Frontend Configuration and Styling
-Centralized configuration for the Streamlit app
+Rhythmia Wrapped – Enhanced Warm Postcard Aesthetic
 """
 
+# =======================
 # API Configuration
+# =======================
 API_BASE_URL = "http://localhost:5000"
-# App metadata
-APP_TITLE = "Spotify Wrapped"
-APP_ICON = "🎧"
-PAGE_LAYOUT = "wide"
-API_TIMEOUT = 10  # seconds
+API_TIMEOUT = 10
 
-# Spotify Theme Colors
+# =======================
+# App Metadata
+# =======================
+APP_TITLE = "Rhythmia Wrapped"
+APP_ICON = "🎶"
+PAGE_LAYOUT = "wide"
+
+# =======================
+# Enhanced Warm Color Palette
+# =======================
 COLORS = {
-    'primary': '#1DB954',
-    'secondary': '#1ed760',
-    'background': '#191414',
-    'card_bg': '#282828',
-    'text': '#FFFFFF',
-    'text_secondary': '#b3b3b3',
-    'error': '#E22134',
-    'warning': '#FFA500',
-    'success': '#1DB954'
+    "bg_main": "#FDF8F3",           # Warmer cream
+    "bg_gradient": "#F7EFE5",       # Peachy cream
+    "card_bg": "#FFFFFF",           # Pure white
+    "card_secondary": "#FFFBF5",    # Warm white
+    "accent_primary": "#D4775E",    # Warm terracotta
+    "accent_secondary": "#8FAD88",  # Soft sage
+    "accent_tertiary": "#E8B59B",   # Peachy tan
+    "accent_soft": "#F4D3B0",       # Golden sand
+    "accent_blush": "#E5A1A5",      # Soft coral
+    "accent_deep": "#B8654D",       # Deep clay
+    "text_main": "#2D2D2D",         # Rich charcoal
+    "text_secondary": "#5A5A5A",    # Medium grey
+    "text_muted": "#8B8B8B",        # Light grey
+    "divider": "#E8DED0",           # Warm divider
+    "success": "#7FB685",
+    "error": "#E36414",
+    "shadow": "rgba(212, 119, 94, 0.12)"  # Warm shadow
 }
 
-# Custom CSS for Spotify theme
+# =======================
+# ENHANCED GLOBAL CSS
+# =======================
 SPOTIFY_CSS = f"""
 <style>
-    /* Main App Background */
-    .stApp {{
-        background: linear-gradient(135deg, {COLORS['background']} 0%, #1a1a1a 100%);
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Inter:wght@300;400;500;600;700&family=Crimson+Pro:wght@400;600&display=swap');
+
+* {{
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}}
+
+html, body {{
+    background-color: {COLORS['bg_main']};
+}}
+
+.stApp {{
+    background: linear-gradient(165deg, {COLORS['bg_main']} 0%, {COLORS['bg_gradient']} 100%);
+    font-family: 'Inter', sans-serif;
+}}
+
+h1 {{
+    font-family: 'Playfair Display', serif;
+    color: {COLORS['text_main']};
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+}}
+
+h2 {{
+    font-family: 'Playfair Display', serif;
+    color: {COLORS['text_main']};
+    font-weight: 600;
+    letter-spacing: -0.01em;
+}}
+
+h3 {{
+    font-family: 'Crimson Pro', serif;
+    color: {COLORS['text_secondary']};
+    font-weight: 600;
+    letter-spacing: 0.01em;
+}}
+
+p, span, li {{
+    color: {COLORS['text_main']};
+    line-height: 1.7;
+}}
+
+small {{
+    color: {COLORS['text_muted']};
+    font-size: 0.875rem;
+}}
+
+/* =======================
+   ENHANCED SIDEBAR – ELEGANT FLOATING PANEL
+======================= */
+
+section[data-testid="stSidebar"] {{
+    background: linear-gradient(180deg, {COLORS['card_bg']} 0%, {COLORS['card_secondary']} 100%);
+    margin: 24px 16px 24px 24px;
+    border-radius: 28px;
+    box-shadow: 
+        0 8px 32px {COLORS['shadow']},
+        0 2px 8px rgba(0,0,0,0.04),
+        inset 0 1px 0 rgba(255,255,255,0.8);
+    border: 1px solid {COLORS['divider']};
+    backdrop-filter: blur(10px);
+}}
+
+section[data-testid="stSidebar"] > div {{
+    padding: 32px 24px !important;
+}}
+
+section[data-testid="stSidebar"] * {{
+    color: {COLORS['text_main']} !important;
+}}
+
+section[data-testid="stSidebar"] h1 {{
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    margin-bottom: 8px;
+    background: linear-gradient(135deg, {COLORS['accent_primary']}, {COLORS['accent_blush']});
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}}
+
+section[data-testid="stSidebar"] h2 {{
+    font-family: 'Crimson Pro', serif;
+    font-size: 1.3rem;
+    color: {COLORS['text_secondary']} !important;
+    margin-top: 24px;
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid {COLORS['divider']};
+}}
+
+section[data-testid="stSidebar"] p {{
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: {COLORS['text_secondary']} !important;
+}}
+
+/* Sidebar decorative accent */
+section[data-testid="stSidebar"]::before {{
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 6px;
+    background: linear-gradient(90deg, 
+        {COLORS['accent_primary']}, 
+        {COLORS['accent_soft']}, 
+        {COLORS['accent_secondary']}
+    );
+    border-radius: 28px 28px 0 0;
+}}
+
+/* =======================
+   ENHANCED BUTTONS
+======================= */
+
+.stButton > button {{
+    background: linear-gradient(135deg, {COLORS['accent_primary']} 0%, {COLORS['accent_blush']} 100%);
+    color: white;
+    padding: 14px 32px;
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: 1rem;
+    border: none;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 
+        0 4px 14px {COLORS['shadow']},
+        0 1px 3px rgba(0,0,0,0.08);
+    text-transform: none;
+    letter-spacing: 0.02em;
+}}
+
+.stButton > button:hover {{
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 
+        0 12px 28px {COLORS['shadow']},
+        0 4px 12px rgba(0,0,0,0.12);
+    background: linear-gradient(135deg, {COLORS['accent_deep']} 0%, {COLORS['accent_primary']} 100%);
+}}
+
+.stButton > button:active {{
+    transform: translateY(-1px);
+}}
+
+/* Secondary button style */
+.stButton > button[kind="secondary"] {{
+    background: {COLORS['card_bg']};
+    color: {COLORS['accent_primary']};
+    border: 2px solid {COLORS['accent_primary']};
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+}}
+
+.stButton > button[kind="secondary"]:hover {{
+    background: {COLORS['card_secondary']};
+    border-color: {COLORS['accent_deep']};
+}}
+
+/* =======================
+   ENHANCED POSTCARD CARDS
+======================= */
+
+.postcard {{
+    background: {COLORS['card_bg']};
+    border-radius: 32px;
+    padding: 40px;
+    margin: 32px 0;
+    box-shadow: 
+        0 20px 60px {COLORS['shadow']},
+        0 4px 16px rgba(0,0,0,0.06),
+        inset 0 1px 0 rgba(255,255,255,0.9);
+    border: 1px solid {COLORS['divider']};
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}}
+
+.postcard::before {{
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, 
+        {COLORS['accent_primary']}, 
+        {COLORS['accent_soft']},
+        {COLORS['accent_secondary']}
+    );
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}}
+
+.postcard:hover {{
+    transform: translateY(-4px);
+    box-shadow: 
+        0 28px 80px {COLORS['shadow']},
+        0 8px 24px rgba(0,0,0,0.08);
+}}
+
+.postcard:hover::before {{
+    opacity: 1;
+}}
+
+.postcard-accent {{
+    border-left: 8px solid {COLORS['accent_primary']};
+    background: linear-gradient(135deg, {COLORS['card_bg']} 0%, {COLORS['card_secondary']} 100%);
+}}
+
+.postcard-soft {{
+    background: linear-gradient(160deg, 
+        {COLORS['card_bg']} 0%, 
+        {COLORS['card_secondary']} 50%,
+        rgba(244, 211, 176, 0.2) 100%
+    );
+}}
+
+.postcard-highlight {{
+    background: linear-gradient(135deg,
+        {COLORS['card_bg']} 0%,
+        rgba(212, 119, 94, 0.05) 100%
+    );
+    border: 2px solid {COLORS['accent_tertiary']};
+}}
+
+.postcard-title {{
+    font-size: 2.2rem;
+    font-family: 'Playfair Display', serif;
+    color: {COLORS['text_main']};
+    margin-bottom: 8px;
+    font-weight: 700;
+}}
+
+.postcard-subtitle {{
+    font-size: 1.1rem;
+    color: {COLORS['text_secondary']};
+    font-weight: 500;
+    margin-bottom: 16px;
+}}
+
+/* =======================
+   ENHANCED METRIC PILLS
+======================= */
+
+.metric-pill {{
+    display: inline-block;
+    background: linear-gradient(135deg, {COLORS['accent_secondary']} 0%, {COLORS['accent_soft']} 100%);
+    padding: 12px 24px;
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: 1rem;
+    color: {COLORS['text_main']};
+    width: fit-content;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    transition: all 0.3s ease;
+}}
+
+.metric-pill:hover {{
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+}}
+
+.metric-pill-primary {{
+    background: linear-gradient(135deg, {COLORS['accent_primary']} 0%, {COLORS['accent_blush']} 100%);
+    color: white;
+}}
+
+.metric-pill-large {{
+    padding: 16px 32px;
+    font-size: 1.3rem;
+}}
+
+/* =======================
+   DIVIDERS & SPACING
+======================= */
+
+hr {{
+    border: none;
+    height: 2px;
+    background: linear-gradient(90deg, 
+        transparent, 
+        {COLORS['divider']}, 
+        transparent
+    );
+    margin: 32px 0;
+}}
+
+.section-divider {{
+    height: 3px;
+    background: linear-gradient(90deg,
+        {COLORS['accent_primary']},
+        {COLORS['accent_soft']},
+        {COLORS['accent_secondary']}
+    );
+    border-radius: 999px;
+    margin: 40px 0;
+    opacity: 0.6;
+}}
+
+/* =======================
+   INPUT FIELDS
+======================= */
+
+.stTextInput > div > div > input,
+.stSelectbox > div > div > div,
+.stMultiSelect > div > div > div {{
+    border-radius: 16px !important;
+    border: 2px solid {COLORS['divider']} !important;
+    padding: 12px 16px !important;
+    background: {COLORS['card_bg']} !important;
+    transition: all 0.3s ease !important;
+}}
+
+.stTextInput > div > div > input:focus,
+.stSelectbox > div > div > div:focus,
+.stMultiSelect > div > div > div:focus {{
+    border-color: {COLORS['accent_primary']} !important;
+    box-shadow: 0 0 0 3px rgba(212, 119, 94, 0.1) !important;
+}}
+
+/* =======================
+   STREAMLIT ELEMENTS
+======================= */
+
+.stProgress > div > div > div {{
+    background: linear-gradient(90deg, {COLORS['accent_primary']}, {COLORS['accent_soft']});
+    border-radius: 999px;
+}}
+
+.stAlert {{
+    border-radius: 20px;
+    border-left: 6px solid {COLORS['accent_primary']};
+    background: {COLORS['card_secondary']};
+    padding: 20px;
+}}
+
+/* Tabs */
+.stTabs [data-baseweb="tab-list"] {{
+    gap: 8px;
+    background: {COLORS['card_secondary']};
+    padding: 8px;
+    border-radius: 16px;
+}}
+
+.stTabs [data-baseweb="tab"] {{
+    border-radius: 12px;
+    padding: 12px 24px;
+    font-weight: 600;
+    color: {COLORS['text_secondary']};
+}}
+
+.stTabs [aria-selected="true"] {{
+    background: linear-gradient(135deg, {COLORS['accent_primary']}, {COLORS['accent_blush']}) !important;
+    color: white !important;
+}}
+
+/* =======================
+   HIDE BRANDING
+======================= */
+
+footer {{ visibility: hidden; }}
+#MainMenu {{ visibility: hidden; }}
+header {{ visibility: hidden; }}
+
+/* =======================
+   MOBILE RESPONSIVENESS
+======================= */
+
+@media (max-width: 768px) {{
+    .postcard {{
+        padding: 24px;
+        border-radius: 24px;
     }}
     
-    /* Headers */
-    h1, h2, h3, h4, h5, h6 {{
-        color: {COLORS['primary']} !important;
-        font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    .postcard-title {{
+        font-size: 1.6rem;
     }}
     
-    /* Text */
-    p, li, label, span {{
-        color: {COLORS['text']} !important;
-    }}
-    
-    /* Buttons */
-    .stButton>button {{
-        background-color: {COLORS['primary']};
-        color: white;
-        border-radius: 30px;
-        padding: 10px 30px;
-        font-weight: bold;
-        border: none;
-        font-size: 16px;
-        transition: all 0.3s ease;
-    }}
-    
-    .stButton>button:hover {{
-        background-color: {COLORS['secondary']};
-        transform: scale(1.05);
-        box-shadow: 0 4px 12px rgba(29, 185, 84, 0.4);
-    }}
-    
-    /* File Uploader */
-    .stFileUploader {{
-        background-color: {COLORS['card_bg']};
-        border-radius: 10px;
-        padding: 20px;
-        border: 2px dashed {COLORS['primary']};
-    }}
-    
-    /* Cards */
-    .stAlert {{
-        background-color: {COLORS['card_bg']};
-        border-radius: 10px;
-        border-left: 4px solid {COLORS['primary']};
-    }}
-    
-    /* Metrics */
-    [data-testid="stMetricValue"] {{
-        color: {COLORS['primary']} !important;
-        font-size: 32px !important;
-    }}
-    
-    /* Sidebar */
     section[data-testid="stSidebar"] {{
-        background-color: #000000;
-    }}
-    
-    section[data-testid="stSidebar"] > div {{
-        background-color: #000000;
-    }}
-    
-    /* Progress Bar */
-    .stProgress > div > div > div > div {{
-        background-color: {COLORS['primary']};
-    }}
-    
-    /* Selectbox */
-    .stSelectbox {{
-        background-color: {COLORS['card_bg']};
-    }}
-    
-    /* Text Input */
-    .stTextInput > div > div > input {{
-        background-color: {COLORS['card_bg']};
-        color: {COLORS['text']};
-        border: 1px solid {COLORS['primary']};
-    }}
-    
-    /* Expander */
-    .streamlit-expanderHeader {{
-        background-color: {COLORS['card_bg']};
-        border-radius: 10px;
-    }}
-    
-    /* Custom Track Card */
-    .track-card {{
-        background-color: {COLORS['card_bg']};
-        border-radius: 10px;
-        padding: 20px;
-        margin: 10px 0;
-        border-left: 4px solid {COLORS['primary']};
-        transition: all 0.3s ease;
-    }}
-    
-    .track-card:hover {{
-        transform: translateX(5px);
-        box-shadow: 0 4px 12px rgba(29, 185, 84, 0.3);
-    }}
-    
-    /* Feature Card */
-    .feature-card {{
-        background-color: {COLORS['card_bg']};
-        border-radius: 10px;
-        padding: 30px;
-        margin: 20px 0;
-        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
-    }}
-    
-    /* Hide Streamlit branding */
-    #MainMenu {{visibility: hidden;}}
-    footer {{visibility: hidden;}}
-    
-    /* Custom scrollbar */
-    ::-webkit-scrollbar {{
-        width: 10px;
-        height: 10px;
-    }}
-    
-    ::-webkit-scrollbar-track {{
-        background: {COLORS['background']};
-    }}
-    
-    ::-webkit-scrollbar-thumb {{
-        background: {COLORS['primary']};
-        border-radius: 5px;
-    }}
-    
-    ::-webkit-scrollbar-thumb:hover {{
-        background: {COLORS['secondary']};
-    }}
-</style>
-"""
-
-# Feature emojis
-FEATURE_EMOJIS = {
-    'top_songs': '🎵',
-    'top_artists': '🎤',
-    'playlist_age': '📅',
-    'listening_age': '🕰️',
-    'temporal': '📈',
-    'audio_features': '🎨',
-    'mood_analysis': '😊',
-    'popularity': '⭐',
-    'mood_radar': '🎯'
-}
-
-# Mood colors
-MOOD_COLORS = {
-    'Happy': '#FFD700',
-    'Sad': '#4169E1',
-    'Energetic': '#FF6347',
-    'Chill': '#7FFFD4'
-}
-
-# Mood emojis
-MOOD_EMOJIS = {
-    'Happy': '😊',
-    'Sad': '😢',
-    'Energetic': '⚡',
-    'Chill': '😌'
-}
-
-# Page titles
-PAGE_TITLES = {
-    'home': 'Spotify Wrapped',
-    'wrapped': 'Your Wrapped',
-    'recommendations': 'Music Recommendations'
-}
-
-# Error messages
-ERROR_MESSAGES = {
-    'no_data': '⚠️ Please upload your playlist data first!',
-    'api_offline': '❌ Cannot connect to API. Please ensure Flask backend is running on port 5000.',
-    'invalid_file': '❌ Invalid file type. Please upload a CSV file.',
-    'upload_failed': '❌ Upload failed. Please try again.',
-    'no_tracks': '⚠️ No tracks found in the uploaded file.'
-}
-
-# Success messages
-SUCCESS_MESSAGES = {
-    'upload': '✅ Upload successful!',
-    'data_loaded': '✅ Your playlist data is loaded!',
-    'api_connected': '✅ API Connected'
-}
-
-# Add after the existing SPOTIFY_CSS variable (around line 100+)
-
-# Wrapped Card Configuration
-WRAPPED_CARD_CONFIG = {
-    'aspect_ratio': '9:16',  # Portrait mode like Instagram stories
-    'width': '450px',  # Adjust as needed
-    'height': '800px',  # 16/9 * 450 = 800
-    'border_radius': '20px',
-    'font_family': 'Dela Gothic One, sans-serif',
-    'font_size': '20px',
-    'text_align': 'center'
-}
-
-# CSS for Wrapped Cards with Custom Background
-WRAPPED_CARD_CSS = """
-<style>
-    /* Import Dela Gothic One font */
-    @import url('https://fonts.googleapis.com/css2?family=Dela+Gothic+One&display=swap');
-    
-    /* Wrapped Card Container */
-    .wrapped-card {
-        width: 450px;
-        height: 800px;
-        margin: 20px auto;
+        margin: 12px;
         border-radius: 20px;
-        background-size: cover;
-        background-position: center;
-        background-repeat: no-repeat;
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-        align-items: center;
-        padding: 40px;
-        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
-        position: relative;
-    }
-    
-    /* Text inside Wrapped Card */
-    .wrapped-card h1,
-    .wrapped-card h2,
-    .wrapped-card h3,
-    .wrapped-card p,
-    .wrapped-card span {
-        font-family: 'Dela Gothic One', sans-serif !important;
-        font-size: 20px !important;
-        text-align: center !important;
-        color: white !important;
-        text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.8);
-        margin: 10px 0;
-    }
-    
-    /* Title text - larger */
-    .wrapped-card .card-title {
-        font-size: 32px !important;
-        margin-bottom: 20px;
-    }
-    
-    /* Overlay for better text readability */
-    .wrapped-card::before {
-        content: '';
-        position: absolute;
-        top: 0;
-        left: 0;
-        right: 0;
-        bottom: 0;
-        background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3));
-        border-radius: 20px;
-        z-index: 1;
-    }
-    
-    /* Ensure content is above overlay */
-    .wrapped-card > * {
-        position: relative;
-        z-index: 2;
-    }
+    }}
+}}
+
+/* =======================
+   CUSTOM UTILITY CLASSES
+======================= */
+
+.text-gradient {{
+    background: linear-gradient(135deg, {COLORS['accent_primary']}, {COLORS['accent_blush']});
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}}
+
+.glow {{
+    box-shadow: 0 0 20px rgba(212, 119, 94, 0.3);
+}}
+
+.fade-in {{
+    animation: fadeIn 0.6s ease-in;
+}}
+
+@keyframes fadeIn {{
+    from {{ opacity: 0; transform: translateY(10px); }}
+    to {{ opacity: 1; transform: translateY(0); }}
+}}
 </style>
 """
